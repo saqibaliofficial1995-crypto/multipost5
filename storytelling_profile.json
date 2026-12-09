@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "channel_num": 5,
+  "name": "Erica Hawkins",
+  "niche": "Funny Cats & Pets",
+  "voice": "Callirrhoe",
+  "gender": "Female",
+  "pitch": 1.03,
+  "tempo": 1.06,
+  "studio_eq": true,
+  "color": "&H007FFF00&",
+  "color_name": "Mint Green",
+  "font_size": 60,
+  "watermark": "@ericahawkins",
+  "original_audio_volume": 0.16,
+  "voiceover_volume": 1.28,
+  "style": "Read aloud in a playful, amused, lively woman's voice with upbeat Shorts energy, like laughing warmly at a funny cat moment with a friend:"
+}

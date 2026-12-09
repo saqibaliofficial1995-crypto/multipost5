@@ -13,6 +13,7 @@ from src.drive_source import list_pending_videos, download_video, move_to_upload
 from src.normalize import normalize_video, get_video_duration
 from src.llm_meta import generate_video_metadata
 from src.upload_youtube_ci import upload_to_youtube
+from src.storyteller import narrate_and_caption_video
 
 def load_config(config_path):
     with open(config_path, "r", encoding="utf-8") as f:
@@ -110,6 +111,7 @@ def execute_pipeline(config_path="config.ci.yaml"):
 
         raw_path = os.path.join(work_dir, f"raw_{file_id}.mp4")
         norm_path = os.path.join(work_dir, f"norm_{file_id}.mp4")
+        narrated_path = None
 
         try:
             download_video(session, file_id, raw_path)
@@ -123,7 +125,8 @@ def execute_pipeline(config_path="config.ci.yaml"):
                 processed_count += 1
                 continue
 
-            yt_id, yt_url = upload_to_youtube(norm_path, metadata, access_token, config)
+            narrated_path = narrate_and_caption_video(norm_path, metadata)
+            yt_id, yt_url = upload_to_youtube(narrated_path, metadata, access_token, config)
             move_to_uploaded_and_trash(session, file_id, uploaded_folder_id, file_name)
 
             record = {
@@ -141,7 +144,9 @@ def execute_pipeline(config_path="config.ci.yaml"):
 
             processed_count += 1
         finally:
-            for p in [raw_path, norm_path]:
+            for p in [raw_path, norm_path, narrated_path]:
+                if not p:
+                    continue
                 if os.path.exists(p):
                     try:
                         os.remove(p)
