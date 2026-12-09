@@ -14,5 +14,30 @@
   "watermark": "@ericahawkins",
   "original_audio_volume": 0.16,
   "voiceover_volume": 1.28,
-  "style": "Read aloud in a playful, amused, lively woman's voice with upbeat Shorts energy, like laughing warmly at a funny cat moment with a friend:"
+  "style": "Read aloud in a playful, amused, lively woman's voice with upbeat Shorts energy, like laughing warmly at a funny cat moment with a friend:",
+  "visual": {
+    "style_label": "Single-Punch Center \u2022 Ubuntu Bold Mint",
+    "caption_mode": "single_punch",
+    "font_name": "Ubuntu",
+    "font_size": 74,
+    "primary_color": "&H00FFFFFF&",
+    "highlight_color": "&H007FFF00&",
+    "outline_color": "&H00000000&",
+    "bold": true,
+    "italic": false,
+    "border_style": 1,
+    "outline": 7,
+    "shadow": 3,
+    "alignment": 5,
+    "margin_v": 0,
+    "margin_lr": 80,
+    "text_case": "upper",
+    "words_per_chunk": 2,
+    "max_chars": 15,
+    "watermark": "@ericahawkins",
+    "wm_align": 9,
+    "wm_margin_v": 120,
+    "wm_margin_lr": 50,
+    "wm_size": 28
+  }
 }
